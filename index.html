@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppDev From Zero -- Learn to Build &amp; Publish Mobile Apps</title>
+  <meta name="description" content="A personal, beginner-friendly learning dashboard for going from zero to a published Android app using React Native, Expo, and Android fundamentals." />
+  <script>
+    // Apply the saved theme (or the OS preference) before the page paints,
+    // so there's no flash of the wrong theme while the rest of the page loads.
+    (function () {
+      try {
+        var saved = localStorage.getItem("appdevFromZero.theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" data-page="home" id="brand-link">
+        <span class="brand-emoji">🚀</span>
+        <span>
+          AppDev From Zero
+          <span class="brand-sub">Mobile Dev Learning Hub</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <button type="button" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" data-page="home" href="#">Home</a>
+        <a class="nav-link" data-page="roadmap" href="#">Roadmap</a>
+        <a class="nav-link" data-page="lessons" href="#">Lessons</a>
+        <a class="nav-link" data-page="glossary" href="#">Glossary</a>
+        <a class="nav-link" data-page="prompts" href="#">AI Prompts</a>
+        <a class="nav-link" data-page="projects" href="#">Projects</a>
+        <a class="nav-link" data-page="dashboard" href="#">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HOME ===================== -->
+    <section class="page-section" id="page-home">
+      <div class="hero">
+        <h1>Welcome to AppDev From Zero 👋</h1>
+        <p>
+          This is your personal learning dashboard for going from "I've never built an app"
+          to "I published a real Android app." No prior coding experience assumed. Every concept
+          is explained in plain English first, with an analogy, a tiny example, a common
+          beginner mistake to watch for, and a small practice task -- before anything technical.
+        </p>
+        <div class="hero-goal">
+          <strong>Your current goal:</strong> Learn app development from zero until you can build and
+          publish an Android app.<br />
+          <span id="home-current-goal-text"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="start-here-btn">▶ Start Here</button>
+      </div>
+
+      <h2>Your roadmap at a glance</h2>
+      <p class="muted-note">Tap any level to jump to it on the full Roadmap page.</p>
+      <div class="home-roadmap-preview" id="home-roadmap-preview"></div>
+
+      <h2 class="home-section-heading">How this site teaches</h2>
+      <div class="lesson-grid">
+        <div class="card">
+          <h3>1. Explain first</h3>
+          <p>Every concept starts in plain English -- no assumed background, no unexplained jargon.</p>
+        </div>
+        <div class="card">
+          <h3>2. Analogy + tiny example</h3>
+          <p>A real-world comparison and a small concrete example make the idea click before code shows up.</p>
+        </div>
+        <div class="card">
+          <h3>3. Practice + checkpoint</h3>
+          <p>A small task and a quick quiz question turn passive reading into active learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ROADMAP ===================== -->
+    <section class="page-section" id="page-roadmap">
+      <div id="roadmap-content"></div>
+    </section>
+
+    <!-- ===================== LESSONS ===================== -->
+    <section class="page-section" id="page-lessons">
+      <div id="lessons-content"></div>
+    </section>
+
+    <!-- ===================== LESSON DETAIL ===================== -->
+    <section class="page-section" id="page-lesson-detail">
+      <div id="lesson-detail-content"></div>
+    </section>
+
+    <!-- ===================== GLOSSARY ===================== -->
+    <section class="page-section" id="page-glossary">
+      <div id="glossary-content"></div>
+    </section>
+
+    <!-- ===================== AI PROMPTS ===================== -->
+    <section class="page-section" id="page-prompts">
+      <div id="prompts-content"></div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="page-section" id="page-projects">
+      <div id="projects-content"></div>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="page-section" id="page-dashboard">
+      <div id="dashboard-content"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    AppDev From Zero -- a personal study site. Progress is saved only in this browser's
+    localStorage; nothing is sent to a server. Built from the Expo docs and the Android
+    Developer Fundamentals course, rewritten as original beginner-friendly study material.
+  </footer>
+
+  <!-- Data files -->
+  <script src="data/roadmap.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/prompts.js"></script>
+  <script src="data/projects.js"></script>
+
+  <!-- App logic -->
+  <script src="js/progress.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/prompts.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
